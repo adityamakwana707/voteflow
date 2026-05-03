@@ -1,0 +1,224 @@
+📘 PRODUCT REQUIREMENTS DOCUMENT (PRD)
+Product Name
+
+VoteFlow Learn – Transparent Election Education System
+
+🎯 1. Problem Statement
+
+Users lack clear understanding of:
+
+Election process
+Timelines
+Step-by-step actions
+Internal working and transparency
+
+Existing solutions are:
+
+Static (articles)
+Overly complex
+Not interactive
+🎯 2. Objective
+
+Build an interactive, structured learning system that:
+
+Helps users understand election processes, timelines, and internal workings in a simple, guided, and transparent way.
+
+🧠 3. Core System Philosophy
+Deterministic learning system (not chatbot-first)
+Structured modules over free text
+AI used only for controlled Q&A
+Transparency-first design (how system works internally)
+🧩 4. Core Features
+4.1 📚 Interactive Learning Modules
+Modules:
+Introduction
+Eligibility
+Registration
+Voting Process
+Counting & Results
+System Transparency (NEW)
+Each module contains:
+Short explanation (≤ 3 lines)
+Step-by-step flow
+“Behind the Scenes” (system working)
+“Why it’s safe” (trust layer)
+Common doubts (accordion)
+4.2 ⏳ Interactive Timeline
+Events:
+Election Announcement
+Registration
+Nomination
+Campaign
+Voting Day
+Counting
+Each node shows:
+User action
+System action
+Importance
+4.3 🧠 AI Assistant (Controlled)
+
+Use Google Gemini
+
+ONLY for:
+
+Intent understanding
+Concept explanation
+Constraints:
+No hallucinated answers
+Always return structured output
+Max 3–4 lines
+4.4 🧾 System Trace View (Key Feature)
+
+Visual representation:
+
+User Votes → EVM Records → Stored → Transported → Counted
+4.5 ❓ Common Doubts Engine
+
+Each module includes:
+
+Contextual FAQs
+Expandable answers
+4.6 📊 Progress Tracker
+Tracks module completion
+Guides next step
+🏗️ 5. System Architecture
+Tech Stack
+Next.js (App Router, TypeScript)
+Tailwind CSS
+Radix UI
+Aceternity UI
+Firebase (logs only)
+Google Gemini
+Architecture Pattern
+UI (Next.js)
+   ↓
+Static Data Layer (modules.ts, timeline.ts)
+   ↓
+Decision Layer (navigation logic)
+   ↓
+AI Layer (Gemini - controlled usage)
+🧱 6. Folder Structure (Code Quality)
+/app
+/components
+/lib
+  modules.ts
+  timeline.ts
+  doubts.ts
+/types
+/tests
+📐 7. Code Quality Standards
+Must Follow:
+TypeScript strict mode
+Reusable components
+No duplicated logic
+Separation of concerns
+Example:
+type Module = {
+  id: string;
+  title: string;
+  steps: string[];
+  systemFlow: string[];
+  safety: string[];
+  doubts: string[];
+};
+🔐 8. Security Standards
+Input validation (Zod)
+Sanitized AI prompts
+No personal data storage
+No sensitive logs
+AI Safety Constraint:
+Do not generate political opinions.
+Return only factual election process explanations.
+⚡ 9. Efficiency Standards
+Static JSON data (no DB dependency)
+AI called only when needed
+No unnecessary re-renders
+Lazy loading modules
+🧪 10. Testing Requirements
+Unit Tests
+Module rendering
+Step expansion
+Timeline interaction
+Logic Tests
+Navigation flow
+Progress tracking
+Edge Cases
+Empty input
+Unknown query
+Rapid clicks
+♿ 11. Accessibility Standards
+ARIA labels on interactive elements
+Keyboard navigation support
+High contrast UI
+Screen-reader friendly structure
+☁️ 12. Google Services Integration
+Gemini API (AI assistant)
+Firebase (logging + optional analytics)
+Optional: Google Maps links
+🎨 13. UI/UX Requirements
+Pages:
+Home
+Learn (guided flow)
+Module view
+Timeline
+Assistant
+Interaction Rules:
+Click-to-expand content
+No long paragraphs
+Max 5 steps per section
+Always show next action
+📊 14. Evaluation Alignment
+Instructions
+
+✔ Clear PRD and structure
+✔ Defined scope
+
+Code Quality
+
+✔ Modular architecture
+✔ Typed data models
+
+Security
+
+✔ No sensitive data
+✔ Input validation
+
+Efficiency
+
+✔ Static data
+✔ Minimal API calls
+
+Testing
+
+✔ Defined test cases
+
+Accessibility
+
+✔ ARIA + keyboard navigation
+
+Google Services
+
+✔ Gemini + Firebase
+
+🧠 15. Key Differentiator
+
+“This system combines structured learning, interactive timelines, and internal system transparency to help users truly understand how elections work—not just what steps to follow.”
+
+🚀 16. Demo Flow (For Judges)
+Start Learning
+Open Voting Module
+Show Steps
+Switch to “Behind the Scenes”
+Show Timeline
+Ask AI question
+⚠️ 17. Constraints
+No over-engineering
+No unnecessary features
+No complex backend
+🧠 Final Statement
+
+This system is designed to:
+
+Educate clearly
+Build trust
+Demonstrate strong engineering practices

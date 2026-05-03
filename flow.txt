@@ -1,0 +1,263 @@
+VoteFlow Learn – Interactive Election Education System
+🏗️ 1. APPLICATION STRUCTURE (Next.js App Router)
+/app
+  /page.tsx                → Home
+  /learn/page.tsx          → Guided learning flow
+  /timeline/page.tsx       → Timeline view
+  /module/[id]/page.tsx    → Individual module
+  /assistant/page.tsx      → AI Q&A
+/components
+  ModuleCard.tsx
+  StepList.tsx
+  SystemTrace.tsx
+  DoubtBox.tsx
+  ProgressBar.tsx
+  TimelineNode.tsx
+  TabsSection.tsx
+/lib
+  modules.ts
+  timeline.ts
+  doubts.ts
+📄 2. PAGES (WITH EXACT CONTENT & ELEMENTS)
+🏠 PAGE 1: HOME (/)
+🎯 Purpose:
+
+Entry point + navigation
+
+UI Elements:
+1. Hero Section (Aceternity UI)
+Title: “Understand How Elections Work”
+Subtitle: “Step-by-step, simple, and transparent”
+2. Action Cards (3 Primary Actions)
+
+Use Card components
+
+Card 1:
+
+👉 Start Learning
+
+Description: Guided modules
+Button → /learn
+Card 2:
+
+👉 View Timeline
+
+Button → /timeline
+Card 3:
+
+👉 Ask a Question
+
+Button → /assistant
+3. Quick Insight Strip
+
+Small badges:
+
+🔒 Secure Voting
+👁️ Transparent Process
+📜 Verified System
+🎯 PAGE 2: GUIDED FLOW (/learn)
+🎯 Purpose:
+
+Sequential learning experience
+
+UI Elements:
+1. Progress Bar (TOP)
+✔ Intro → ✔ Eligibility → ➜ Registration → ⬜ Voting → ⬜ Results
+2. Current Module Preview
+Title
+Short description
+“Start Module” button
+3. Scenario Selector (IMPORTANT)
+
+Buttons:
+
+“I am a first-time voter”
+“I want full process”
+
+👉 Sets learning path
+
+📘 PAGE 3: MODULE PAGE (/module/[id])
+🎯 MOST IMPORTANT PAGE
+Layout Structure:
+1. Module Header
+Title (e.g., Voting Process)
+Short explanation (2–3 lines)
+2. Tabs Section (Radix UI Tabs)
+Tabs:
+Steps
+Behind the Scenes
+Why It’s Safe
+🔹 TAB 1: Steps
+Component: StepList
+Numbered steps
+Each step is clickable
+On Click Step:
+
+👉 Expand:
+
+Description
+“If you skip this” warning
+🔹 TAB 2: Behind the Scenes
+Component: SystemTrace
+
+Example:
+
+You Vote
+   ↓
+EVM Records Vote
+   ↓
+Stored Securely
+   ↓
+Sent to Counting Center
+
+👉 Use vertical flow UI (divs + arrows)
+
+🔹 TAB 3: Why It’s Safe
+Show:
+🔒 Anonymous voting
+👁️ Observers present
+📜 Verified process
+3. Common Doubts Section (DoubtBox)
+
+Show:
+
+“What if my name is missing?”
+“Can I vote without ID?”
+
+👉 Click → expand answer
+
+4. Key Concepts Section
+EVM
+VVPAT
+
+Short definitions
+
+5. Navigation Buttons
+Previous Module
+Next Module
+⏳ PAGE 4: TIMELINE (/timeline)
+🎯 Purpose:
+
+Visual understanding of full election lifecycle
+
+UI Structure:
+Vertical Timeline
+
+Use stacked cards
+
+Each Node Contains:
+Example:
+🟢 Voting Day
+
+User View:
+
+Go and vote
+
+System View:
+
+Officers verify identity
+EVM records vote
+
+Why It Matters:
+
+Ensures fair voting
+
+👉 Click node → expand details
+
+🤖 PAGE 5: AI ASSISTANT (/assistant)
+🎯 Purpose:
+
+Handle custom queries
+
+UI Elements:
+1. Input Box
+Placeholder: “Ask anything about elections…”
+2. Response Box
+Short answer
+Related module link
+3. Suggestion Chips
+“What is EVM?”
+“How voting works?”
+🧩 3. CORE COMPONENTS
+1. ModuleCard
+Title
+Description
+Button
+2. StepList
+Numbered list
+Expandable items
+3. SystemTrace ⭐ (IMPORTANT)
+Vertical flow
+Arrow-based
+4. DoubtBox
+Accordion style
+Expand/collapse
+5. ProgressBar
+Visual tracker
+Highlights current step
+6. TabsSection (Radix)
+Steps / Behind / Safety
+7. TimelineNode
+Expandable card
+Multi-section content
+🔄 4. INTERACTIVITY FLOW
+FLOW 1: Learning
+Home → Start Learning → Module → Next → Next → Complete
+FLOW 2: Deep Dive
+Module → Click Step → Expand → View System Trace → Understand
+FLOW 3: Doubt Resolution
+Module → Common Doubts → Click → Expand Answer
+FLOW 4: Timeline Exploration
+Timeline → Click Node → Expand → Learn system + user view
+FLOW 5: AI Query
+Ask Question → Get Answer → Navigate to Module
+⚡ 5. UX PRINCIPLES (STRICT)
+No long paragraphs
+Max 4–5 steps per section
+Click-to-expand content
+Always show next action
+🧠 6. DATA STRUCTURE (IMPORTANT FOR CLEAN CODE)
+modules.ts
+export const modules = [
+  {
+    id: "voting",
+    title: "Voting Process",
+    steps: [...],
+    systemFlow: [...],
+    safety: [...],
+    doubts: [...]
+  }
+];
+timeline.ts
+export const timeline = [
+  {
+    title: "Voting Day",
+    userView: "...",
+    systemView: "...",
+    importance: "..."
+  }
+];
+🧪 7. TESTABLE BEHAVIOR
+Clicking step expands
+Tabs switch correctly
+Timeline expands
+Progress updates
+🎯 FINAL SYSTEM SUMMARY
+Pages:
+Home
+Learn
+Module
+Timeline
+Assistant
+Core Experience:
+
+👉 Learn → Explore → Understand → Trust
+
+🧠 FINAL ENGINEERING INSIGHT
+
+You are building:
+
+❌ Not a content app
+❌ Not a chatbot
+
+✅ A structured interactive learning system
